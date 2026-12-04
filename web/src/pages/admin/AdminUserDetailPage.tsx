@@ -121,7 +121,7 @@ export function AdminUserDetailPage() {
         onClick={() => navigate('/admin/users')}
       >
         <ArrowLeft className="size-3.5" aria-hidden="true" />
-        返回学生管理
+        返回学情管理
       </button>
 
       <Card className="mb-5 border border-line" size="small">
@@ -140,13 +140,22 @@ export function AdminUserDetailPage() {
             </div>
           </div>
           <Space wrap>
-            <Button icon={<KeyRound className="size-3.5" />} onClick={() => confirmResetPassword(user)}>
+            <Button
+              icon={<KeyRound className="size-3.5" />}
+              onClick={() => confirmResetPassword(user)}
+            >
               重置密码
             </Button>
             <Button
               danger={user.status === 'active'}
               disabled={isSelf}
-              icon={user.status === 'active' ? <Lock className="size-3.5" /> : <Unlock className="size-3.5" />}
+              icon={
+                user.status === 'active' ? (
+                  <Lock className="size-3.5" />
+                ) : (
+                  <Unlock className="size-3.5" />
+                )
+              }
               onClick={toggleStatus}
             >
               {user.status === 'active' ? '禁用' : '启用'}
@@ -166,17 +175,17 @@ export function AdminUserDetailPage() {
           },
           {
             key: 'sessions',
-            label: '会话',
+            label: '学习对话',
             children: <UserSessionsTab userId={user.id} />,
           },
           {
             key: 'questions',
-            label: '答题记录',
+            label: '随堂答题',
             children: <UserQuestionsTab userId={user.id} />,
           },
           {
             key: 'memory',
-            label: '记忆',
+            label: '学习记忆',
             children: <UserMemoryTab userId={user.id} />,
           },
           {

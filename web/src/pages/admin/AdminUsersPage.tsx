@@ -34,7 +34,7 @@ const SORTS: Array<{ label: string; value: AdminUserSort }> = [
   { label: 'tokens', value: 'tokens_desc' },
   { label: '轮次', value: 'rounds_desc' },
   { label: '作答', value: 'answers_desc' },
-  { label: '会话', value: 'sessions_desc' },
+  { label: '对话', value: 'sessions_desc' },
 ];
 
 function parseRole(value: string | null): UserRole | 'all' {
@@ -192,7 +192,13 @@ export function AdminUsersPage() {
             size="small"
             danger={record.status === 'active'}
             disabled={record.id === currentUser?.id}
-            icon={record.status === 'active' ? <Lock className="size-3.5" /> : <Unlock className="size-3.5" />}
+            icon={
+              record.status === 'active' ? (
+                <Lock className="size-3.5" />
+              ) : (
+                <Unlock className="size-3.5" />
+              )
+            }
             aria-label={record.status === 'active' ? '禁用' : '启用'}
             onClick={() => toggleStatus(record)}
           />
@@ -345,11 +351,7 @@ export function AdminUsersPage() {
         </div>
       ) : null}
 
-      <CreateUserModal
-        open={createOpen}
-        onClose={() => setCreateOpen(false)}
-        onCreated={refresh}
-      />
+      <CreateUserModal open={createOpen} onClose={() => setCreateOpen(false)} onCreated={refresh} />
     </PageShell>
   );
 }

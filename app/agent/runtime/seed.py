@@ -12,8 +12,8 @@ logger = logging.getLogger(__name__)
 _PROMPT_DIR = Path(__file__).resolve().parent.parent / "resource" / "prompts"
 
 _AGENT_SEEDS = (
-    (TEACH_AGENT_ID, "计算机网络教学智能体", "teaching_agent.md"),
-    (EXAM_AGENT_ID, "408 计算机网络备考智能体", "exam_agent.md"),
+    (TEACH_AGENT_ID, "有教无累 · 课程学习", "teaching_agent.md"),
+    (EXAM_AGENT_ID, "有教无累 · 升学备考", "exam_agent.md"),
 )
 
 

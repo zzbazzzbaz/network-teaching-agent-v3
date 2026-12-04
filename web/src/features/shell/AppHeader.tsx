@@ -8,16 +8,16 @@ import { useUiStore } from '@/stores/ui-store';
 import { AccountMenuButton } from './AccountMenu';
 
 const PAGE_TITLES: Record<string, string> = {
-  '/learn': '课程内容',
-  '/memory': '记忆',
+  '/learn': '教材精读',
+  '/memory': '学习记忆',
   '/knowledge': '知识库',
-  '/questions': '答题记录',
-  '/stats': '统计',
+  '/questions': '随堂答题',
+  '/stats': '学习统计',
 };
 
 function resolveTitle(pathname: string): string {
   if (pathname.startsWith('/learn/')) {
-    return '在线阅读';
+    return '教材精读';
   }
   if (pathname.startsWith('/questions/')) {
     return '答题详情';
@@ -69,7 +69,7 @@ export function AppHeader() {
               icon={<ArrowLeft className="size-3.5" />}
               onClick={() => navigate('/chat')}
             >
-              返回工作台
+              返回对话
             </Button>
           ) : null}
           <AccountMenuButton className="shrink-0 text-ink-muted" />

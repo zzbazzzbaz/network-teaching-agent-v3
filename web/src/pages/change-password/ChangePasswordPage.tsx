@@ -46,7 +46,7 @@ export function ChangePasswordPage() {
     <div className="flex min-h-screen items-center justify-center bg-paper p-6 max-[767px]:items-start max-[767px]:pt-16">
       <div className="w-full max-w-[460px] rounded-panel border border-line bg-surface p-8 shadow-[0_18px_48px_-32px_rgb(18_26_28/28%)] max-[767px]:border-0 max-[767px]:bg-transparent max-[767px]:p-6 max-[767px]:shadow-none">
         <BrandLockup className="mb-9" size={32} />
-        <p className="m-0 mb-2 font-code text-[10px] tracking-[0.14em] text-ink-subtle">ACCOUNT</p>
+        <p className="m-0 mb-2 font-code text-[10px] tracking-[0.14em] text-ink-subtle">EDUEASE · ACCOUNT</p>
         <h1 className="m-0 text-[26px] leading-tight font-semibold tracking-[-0.015em]">
           修改密码
         </h1>

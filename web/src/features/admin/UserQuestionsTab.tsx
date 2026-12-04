@@ -68,15 +68,15 @@ export function UserQuestionsTab({ userId }: { userId: string }) {
       render: (value: string) => <span className="data-text">{formatDateTime(value)}</span>,
     },
     {
-      title: '会话',
+      title: '学习对话',
       dataIndex: 'session_id',
       width: 70,
       render: (value: string) => (
         <Link
           to={`/admin/users/${userId}/sessions/${value}`}
           className="text-brand hover:text-brand-strong"
-          title="查看会话"
-          aria-label="查看会话"
+          title="查看对话"
+          aria-label="查看对话"
         >
           <Eye className="size-3.5" />
         </Link>
@@ -91,7 +91,7 @@ export function UserQuestionsTab({ userId }: { userId: string }) {
   if (questionsQuery.isError) {
     return (
       <ErrorState
-        title="答题记录加载失败"
+        title="随堂答题加载失败"
         message={toErrorMessage(questionsQuery.error, '请稍后重试')}
         onRetry={() => void questionsQuery.refetch()}
         compact
@@ -103,10 +103,7 @@ export function UserQuestionsTab({ userId }: { userId: string }) {
 
   if (!data || data.items.length === 0) {
     return (
-      <EmptyState
-        title="还没有答题记录"
-        description="学生完成检查题后，答题记录会显示在这里。"
-      />
+      <EmptyState title="还没有随堂答题" description="学生完成随堂检测后，作答记录会显示在这里。" />
     );
   }
 

@@ -43,13 +43,15 @@ export function UserOverviewTab({ userId }: { userId: string }) {
         <>
           <div className="mb-5 grid grid-cols-2 gap-3 min-[1200px]:grid-cols-4">
             <MetricCard label="总 tokens" value={formatNumber(data.totals.tokens)} />
-            <MetricCard label="会话数" value={formatNumber(data.totals.sessions)} />
+            <MetricCard label="对话数" value={formatNumber(data.totals.sessions)} />
             <MetricCard label="对话轮次" value={formatNumber(data.totals.rounds)} />
             <MetricCard label="作答数" value={formatNumber(data.totals.answers)} />
           </div>
 
           <section className="min-w-0 rounded-card border border-line bg-surface p-4 max-[767px]:p-3">
-            <h2 className="mb-3 text-[15px] font-semibold leading-normal tracking-[-0.01em]">每日趋势</h2>
+            <h2 className="mb-3 text-[15px] font-semibold leading-normal tracking-[-0.01em]">
+              每日趋势
+            </h2>
             <DailyTrendChart data={data.daily} />
           </section>
         </>

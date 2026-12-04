@@ -17,7 +17,7 @@ export interface ToolResultView {
 }
 
 const TOOL_TITLES: Record<string, string> = {
-  [QUIZ_TOOL_NAME]: '检查题',
+  [QUIZ_TOOL_NAME]: '随堂检测',
   memory_search: '检索学习记忆',
   materials_ls: '浏览资料',
   materials_read: '读取资料',
@@ -70,8 +70,8 @@ export function describeToolCall(block: ToolCallBlock): ToolCallView {
     const type = input?.question_type === 'short_answer' ? '简答题' : '单选题';
     return {
       title,
-      description: stem ? `${type}：${stem}` : '正在准备检查题',
-      waitingLabel: block.state === 'submitted' ? '等待作答' : null,
+      description: stem ? `${type}：${stem}` : '正在准备随堂检测',
+      waitingLabel: block.state === 'submitted' ? '等待你作答' : null,
     };
   }
 

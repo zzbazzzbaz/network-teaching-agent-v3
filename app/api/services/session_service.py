@@ -94,7 +94,7 @@ async def create_session(
             user_id=str(user_id),
             agent_id=agent_id,
             chat_model_config={
-                "type": "deepseek_credential",
+                "type": "openai_credential",
                 "credential_id": CHAT_CREDENTIAL_ID,
                 "model": settings.chat.model,
                 "parameters": {},

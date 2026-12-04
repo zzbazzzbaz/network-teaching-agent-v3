@@ -91,7 +91,7 @@ export function UserMemoryTab({ userId }: { userId: string }) {
       render: (_value, record) => <span className="data-text">{record.date ?? '\u2014'}</span>,
     },
     {
-      title: '会话',
+      title: '学习对话',
       dataIndex: 'session_title',
       width: 160,
       ellipsis: true,
@@ -135,7 +135,7 @@ export function UserMemoryTab({ userId }: { userId: string }) {
           ) : null}
           <Select
             allowClear
-            placeholder="全部会话"
+            placeholder="全部学习对话"
             style={{ minWidth: 200 }}
             value={sessionId || undefined}
             onChange={(value) => updateFilter(() => setSessionId(value ?? ''))}
@@ -160,8 +160,8 @@ export function UserMemoryTab({ userId }: { userId: string }) {
         <Skeleton active paragraph={{ rows: 6 }} />
       ) : listQuery.isError ? (
         <ErrorState
-          title="记忆加载失败"
-          message={toErrorMessage(listQuery.error, '记忆服务暂不可用')}
+          title="学习记忆加载失败"
+          message={toErrorMessage(listQuery.error, '学习记忆服务暂不可用')}
           onRetry={() => void listQuery.refetch()}
           compact
         />

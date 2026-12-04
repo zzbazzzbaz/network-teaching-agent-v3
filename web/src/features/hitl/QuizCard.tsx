@@ -91,17 +91,19 @@ export function QuizCard({ replyId, toolCall, submittedAnswer = null }: QuizCard
   };
 
   return (
-    <section className={CARD_CLASS} aria-label="检查题">
+    <section className={CARD_CLASS} aria-label="随堂检测">
       <div className={HEADER_CLASS}>
-        <span className="size-1.5 shrink-0 rounded-full bg-ink-subtle/60" aria-hidden="true" />
-        <span className="shrink-0 text-[11.5px] font-medium text-ink-muted">检查题</span>
+        <span className="seal size-5 shrink-0 text-[10px]" aria-hidden="true">
+          问
+        </span>
+        <span className="shrink-0 text-[11.5px] font-medium text-ink-muted">随堂检测</span>
         {open ? (
           question ? (
             <span className="text-[10.5px] text-ink-subtle">{isChoice ? '单选题' : '简答题'}</span>
           ) : null
         ) : (
           <span className="min-w-0 flex-1 truncate text-[11px] text-ink-muted">
-            {question ? plainStem(question.stem) : '正在准备检查题'}
+            {question ? plainStem(question.stem) : '正在准备随堂检测'}
           </span>
         )}
         <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -125,7 +127,7 @@ export function QuizCard({ replyId, toolCall, submittedAnswer = null }: QuizCard
           <>
             <div className="px-4 py-3.5">
               <Typography.Text strong>
-                {finished ? '题目数据缺失，无法作答' : '正在准备检查题…'}
+                {finished ? '题目数据缺失，无法作答' : '正在准备随堂检测…'}
               </Typography.Text>
             </div>
             {submitted ? null : (
@@ -219,7 +221,7 @@ export function QuizCard({ replyId, toolCall, submittedAnswer = null }: QuizCard
                   type="warning"
                   showIcon
                   message="暂未收到反馈"
-                  description="可以重新同步一次会话状态，或继续等待。"
+                  description="可以重新同步一次对话状态，或继续等待。"
                   action={
                     <Button size="small" onClick={() => void resync()}>
                       重新同步
@@ -240,7 +242,7 @@ export function QuizCard({ replyId, toolCall, submittedAnswer = null }: QuizCard
                   disabled={!canSubmit}
                   onClick={handleSubmit}
                 >
-                  提交作答
+                  提交并继续
                 </Button>
               </div>
             )}

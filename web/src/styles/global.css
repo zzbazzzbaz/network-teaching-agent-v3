@@ -19,6 +19,9 @@
   --color-brand-strong: var(--brand-500);
   --color-brand-soft: var(--brand-50);
   --color-brand-line: var(--brand-line);
+  --color-seal: var(--seal-600);
+  --color-seal-soft: var(--seal-50);
+  --color-seal-line: var(--seal-line);
   --color-success: var(--success);
   --color-success-soft: var(--success-50);
   --color-success-line: var(--success-line);
@@ -37,6 +40,7 @@
   --container-content: 1120px;
 
   --font-app: var(--font-sans);
+  --font-display: var(--font-serif);
   --font-code: var(--font-mono);
 }
 
@@ -79,6 +83,12 @@
     letter-spacing: -0.012em;
   }
 
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.008em;
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -92,8 +102,8 @@
   }
 
   ::selection {
-    background: var(--brand-50);
-    color: var(--brand-500);
+    background: var(--seal-50);
+    color: var(--seal-600);
   }
 
   :focus-visible {
@@ -129,14 +139,14 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #cbd5d2;
+    background: #c9bfa9;
     border: 3px solid transparent;
     background-clip: content-box;
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #adbbb7;
+    background: #b3a68e;
     background-clip: content-box;
   }
 
@@ -359,17 +369,30 @@
     box-shadow: none;
   }
 
-  .network-grid {
+  .paper-grid {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
     -webkit-mask-image: radial-gradient(ellipse 74% 70% at 44% 44%, #000 0%, transparent 100%);
     mask-image: radial-gradient(ellipse 74% 70% at 44% 44%, #000 0%, transparent 100%);
   }
 
+  .seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--seal-line);
+    border-radius: 3px;
+    background: var(--seal-50);
+    color: var(--seal-600);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1;
+  }
+
   @media (max-height: 760px) {
-    .login-handshake {
+    .login-inquiry {
       display: none;
     }
   }

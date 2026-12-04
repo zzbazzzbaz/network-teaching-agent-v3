@@ -87,7 +87,14 @@ export function StatsPage() {
 
   return (
     <PageShell>
-      <header className="mb-5 flex flex-wrap items-start gap-4">
+      <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-[620px]">
+          <p className="m-0 eyebrow">LEARNING ANALYTICS</p>
+          <h2 className="mt-1.5 mb-0 text-[16px] font-semibold text-ink">学习投入与对话用量</h2>
+          <p className="mt-1.5 mb-0 text-[12.5px] leading-6 text-ink-muted">
+            Token、轮次与作答数据，帮助你了解自己的学习节奏。
+          </p>
+        </div>
         <Segmented
           value={days}
           onChange={(value) => updateDays(Number(value))}
@@ -106,14 +113,14 @@ export function StatsPage() {
         />
       ) : !data ? (
         <EmptyState
-          title="暂无用量数据"
+          title="暂无学习数据"
           description="完成一次对话后，这里会出现 token 与轮次记录。"
         />
       ) : (
         <>
           <div className="mb-6 grid grid-cols-2 gap-3 min-[1200px]:grid-cols-4">
             <MetricCard label="总 tokens" value={formatNumber(data.totals.tokens)} />
-            <MetricCard label="会话数" value={formatNumber(data.totals.sessions)} />
+            <MetricCard label="对话数" value={formatNumber(data.totals.sessions)} />
             <MetricCard label="对话轮次" value={formatNumber(data.totals.rounds)} />
             <MetricCard label="作答数" value={formatNumber(data.totals.answers)} />
           </div>
@@ -126,7 +133,9 @@ export function StatsPage() {
           ) : (
             <>
               <section className="min-w-0 rounded-card border border-line bg-surface p-4 max-[767px]:p-3">
-                <h2 className="mb-3 text-[15px] font-semibold leading-normal tracking-[-0.01em]">每日趋势</h2>
+                <h2 className="mb-3 text-[15px] font-semibold leading-normal tracking-[-0.01em]">
+                  每日趋势
+                </h2>
                 <DailyTrendChart data={data.daily} />
               </section>
 
@@ -142,7 +151,9 @@ export function StatsPage() {
                     {
                       key: 'detail',
                       label: (
-                        <span className="text-[15px] font-semibold leading-normal tracking-[-0.01em]">每日明细</span>
+                        <span className="text-[15px] font-semibold leading-normal tracking-[-0.01em]">
+                          每日明细
+                        </span>
                       ),
                       children: (
                         <Table

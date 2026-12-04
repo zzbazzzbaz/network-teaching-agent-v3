@@ -2,16 +2,16 @@ export const HTML_BLOCK_MAX_HEIGHT = 700;
 
 const BASE_STYLE = `
   :root {
-    --ink: #121a1c;
-    --muted: #5c6e70;
-    --line: #dce4e2;
-    --brand: #0e6b60;
-    --brand-soft: #e7f1ee;
-    --brand-line: #b9d8d1;
-    --hint: #9a5900;
-    --surface: #ffffff;
-    --paper: #f3f5f3;
-    --surface-2: #edf2f0;
+    --ink: #1c1a16;
+    --muted: #5c5548;
+    --line: #ded6c6;
+    --brand: #155e54;
+    --brand-soft: #e6f0eb;
+    --brand-line: #bfd6cc;
+    --hint: #b0472f;
+    --surface: #fffcf5;
+    --paper: #f6f2e8;
+    --surface-2: #f1ece1;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }

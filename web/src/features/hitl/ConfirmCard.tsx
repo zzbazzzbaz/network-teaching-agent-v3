@@ -7,7 +7,7 @@ import { useChatStore } from '@/stores/chat-store';
 import { submitConfirmResult } from './submit';
 
 const TOOL_LABELS: Record<string, string> = {
-  quiz_student: '检查题',
+  quiz_student: '随堂检测',
   memory_search: '检索学习记忆',
   materials_ls: '浏览资料',
   materials_read: '读取资料',

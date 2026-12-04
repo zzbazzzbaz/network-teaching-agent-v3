@@ -16,7 +16,7 @@ const SORTS: Array<{ label: string; value: AdminRankingSort }> = [
   { label: '按 tokens', value: 'tokens' },
   { label: '按轮次', value: 'rounds' },
   { label: '按作答', value: 'answers' },
-  { label: '按会话', value: 'sessions' },
+  { label: '按对话', value: 'sessions' },
 ];
 
 function parseSort(value: string | null): AdminRankingSort {
@@ -81,7 +81,7 @@ export function AdminOverviewPage() {
       render: (value: number) => <span className="data-text">{formatNumber(value)}</span>,
     },
     {
-      title: '会话',
+      title: '对话',
       dataIndex: 'sessions',
       width: 90,
       align: 'right',
@@ -101,7 +101,13 @@ export function AdminOverviewPage() {
 
   return (
     <PageShell>
-      <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="m-0 eyebrow">TEACHING OVERVIEW</p>
+          <p className="mt-1.5 mb-0 max-w-[620px] text-[12.5px] leading-6 text-ink-muted">
+            教师一次维护，全班 7×24 可用；对话、答题、记忆与用量都在这里汇总。
+          </p>
+        </div>
         <Segmented
           value={days}
           onChange={(value) => updateParam('days', String(value))}
@@ -134,7 +140,7 @@ export function AdminOverviewPage() {
               value={formatNumber(data.students_new)}
               tooltip="所选时间范围内新注册的学生数，按账号注册时间统计，不含管理员。"
             />
-            <MetricCard label="活跃会话" value={formatNumber(data.sessions)} />
+            <MetricCard label="活跃对话" value={formatNumber(data.sessions)} />
             <MetricCard label="对话轮次" value={formatNumber(data.rounds)} />
             <MetricCard label="作答数" value={formatNumber(data.answers)} />
             <MetricCard label="tokens" value={formatNumber(data.tokens)} />
@@ -142,13 +148,17 @@ export function AdminOverviewPage() {
           </div>
 
           <section className="min-w-0 rounded-card border border-line bg-surface p-4 max-[767px]:p-3">
-            <h2 className="mb-3 text-[15px] font-semibold leading-normal tracking-[-0.01em]">每日趋势</h2>
+            <h2 className="mb-3 text-[15px] font-semibold leading-normal tracking-[-0.01em]">
+              每日趋势
+            </h2>
             <DailyTrendChart data={data.daily} showActiveStudents />
           </section>
 
           <section className="mt-4 rounded-card border border-line bg-surface">
             <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
-              <h2 className="m-0 text-[15px] font-semibold leading-normal tracking-[-0.01em]">学生排行</h2>
+              <h2 className="m-0 text-[15px] font-semibold leading-normal tracking-[-0.01em]">
+                学生排行
+              </h2>
               <Segmented
                 size="small"
                 value={sort}

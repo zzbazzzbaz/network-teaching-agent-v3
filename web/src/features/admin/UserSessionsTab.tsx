@@ -42,7 +42,7 @@ export function UserSessionsTab({ userId }: { userId: string }) {
         <Input.Search
           allowClear
           className="w-[260px] max-[767px]:w-full"
-          placeholder="搜索会话标题"
+          placeholder="搜索对话标题"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
@@ -52,13 +52,13 @@ export function UserSessionsTab({ userId }: { userId: string }) {
         <Skeleton active paragraph={{ rows: 6 }} />
       ) : sessionsQuery.isError ? (
         <ErrorState
-          title="会话列表加载失败"
+          title="学习对话加载失败"
           message={toErrorMessage(sessionsQuery.error, '请稍后重试')}
           onRetry={() => void sessionsQuery.refetch()}
           compact
         />
       ) : !data || data.items.length === 0 ? (
-        <EmptyState title="还没有会话" description="该学生尚未开始对话，或会话已被删除。" />
+        <EmptyState title="还没有学习对话" description="该学生尚未开始对话，或对话已被删除。" />
       ) : (
         <>
           <div className="overflow-hidden rounded-card border border-line bg-surface">

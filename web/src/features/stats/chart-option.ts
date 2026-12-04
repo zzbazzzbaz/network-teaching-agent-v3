@@ -1,11 +1,11 @@
 import type { EChartsCoreOption } from '@/lib/echarts';
 import { formatNumber } from '@/lib/format';
 
-const TOKENS_COLOR = '#0E6B60';
-const ROUNDS_COLOR = '#9A5900';
-const STUDENTS_COLOR = '#3F7D4E';
-const LINE_COLOR = '#DCE4E2';
-const LABEL_COLOR = '#5C6E70';
+const TOKENS_COLOR = '#155E54';
+const ROUNDS_COLOR = '#B0472F';
+const STUDENTS_COLOR = '#9A6A1E';
+const LINE_COLOR = '#DED6C6';
+const LABEL_COLOR = '#7A7264';
 const MONO_FONT = "'IBM Plex Mono', ui-monospace, monospace";
 const SANS_FONT =
   "'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif";
@@ -65,14 +65,14 @@ export function buildDailyTrendOption(
       itemWidth: 14,
       itemHeight: 8,
       itemGap: 16,
-      textStyle: { color: '#46575A', fontSize: 11 },
+      textStyle: { color: '#5C5548', fontSize: 11 },
     },
     tooltip: {
       trigger: 'axis',
-      backgroundColor: '#121A1C',
+      backgroundColor: '#1C1A16',
       borderWidth: 0,
       padding: [8, 10],
-      textStyle: { color: '#FFFFFF', fontSize: 11, fontFamily: SANS_FONT },
+      textStyle: { color: '#FFFCF5', fontSize: 11, fontFamily: SANS_FONT },
       axisPointer: { type: 'line', lineStyle: { color: LINE_COLOR, type: 'dashed' } },
       valueFormatter: (value: unknown) => formatNumber(Number(value)),
     },

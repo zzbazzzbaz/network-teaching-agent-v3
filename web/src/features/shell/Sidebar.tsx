@@ -60,8 +60,8 @@ export function Sidebar({
 
   const handleDelete = (sessionId: string) => {
     modal.confirm({
-      title: '删除这个会话？',
-      content: '会话内容与消息将不可恢复。',
+      title: '删除这段学习对话？',
+      content: '对话内容与消息将不可恢复。',
       okText: '删除',
       okButtonProps: { danger: true },
       cancelText: '取消',
@@ -75,7 +75,7 @@ export function Sidebar({
   };
 
   const menuFor = (sessionId: string) => ({
-    items: [{ key: 'delete', label: '删除会话', icon: <Trash2 size={13} />, danger: true }],
+    items: [{ key: 'delete', label: '删除对话', icon: <Trash2 size={13} />, danger: true }],
     onClick: ({
       key,
       domEvent,
@@ -115,16 +115,16 @@ export function Sidebar({
         loading={sessions.isLoading && sessions.items.length === 0}
         block
       >
-        新建对话
+        开始新对话
       </Button>
 
       <div className="mt-4 flex min-h-0 flex-1 flex-col border-t border-line pt-3">
         <div className="flex items-baseline justify-between px-1.5 pb-2">
-          <span className="text-[11px] font-medium text-ink-muted">会话</span>
+          <span className="text-[11px] font-medium text-ink-muted">学习对话</span>
           <span className="font-code text-[10.5px] text-ink-subtle">{sessions.total}</span>
         </div>
 
-        <nav className="min-h-0 flex-1 overflow-y-auto pb-2" aria-label="会话列表">
+        <nav className="min-h-0 flex-1 overflow-y-auto pb-2" aria-label="学习对话列表">
           {sessions.isLoading ? (
             <div className="space-y-1.5 px-0.5 pt-1">
               {[0, 1, 2].map((index) => (
@@ -133,19 +133,19 @@ export function Sidebar({
             </div>
           ) : sessions.isError ? (
             <div className="px-2 py-8 text-center">
-              <p className="m-0 text-[12px] text-ink-muted">会话列表加载失败</p>
+              <p className="m-0 text-[12px] text-ink-muted">学习对话加载失败</p>
               <Button className="mt-3" size="small" onClick={sessions.refetch}>
                 重试
               </Button>
             </div>
           ) : sessions.items.length === 0 ? (
             <div className="px-2 py-8 text-center">
-              <p className="m-0 text-[12px] text-ink-muted">还没有对话</p>
+              <p className="m-0 text-[12px] text-ink-muted">还没有学习对话</p>
               <p className="mt-1 mb-3 text-[11px] leading-5 text-ink-subtle">
-                从一个具体问题开始。
+                提一个问题，我会先反问你，再一起推导。
               </p>
               <Button size="small" onClick={handleCreate}>
-                新建对话
+                开始新对话
               </Button>
             </div>
           ) : (
@@ -192,7 +192,7 @@ export function Sidebar({
                           {session.agent_kind === 'exam_agent' ? (
                             <span className="mt-0.5 flex items-center gap-1.5">
                               <span className="rounded-[3px] bg-brand-soft px-1 py-px text-[9px] leading-[14px] font-medium text-brand">
-                                考研
+                                升学
                               </span>
                             </span>
                           ) : null}
@@ -205,7 +205,7 @@ export function Sidebar({
                         >
                           <button
                             type="button"
-                            aria-label={`管理会话「${session.title || '未命名对话'}」`}
+                            aria-label={`管理对话「${session.title || '未命名对话'}」`}
                             className={`absolute top-1/2 right-1.5 flex size-6 -translate-y-1/2 items-center justify-center rounded-sm text-ink-subtle transition-opacity hover:bg-surface-sunken hover:text-ink focus-visible:opacity-100 ${
                               active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                             }`}
@@ -220,10 +220,14 @@ export function Sidebar({
               </ul>
               <div ref={sentinelRef} className="h-px" />
               {sessions.loadingMore ? (
-                <p className="m-0 py-2 text-center text-[10.5px] text-ink-subtle">正在加载更多</p>
+                <p className="m-0 py-2 text-center text-[10.5px] text-ink-subtle">
+                  正在加载更多对话
+                </p>
               ) : null}
               {!sessions.hasMore && sessions.items.length > 0 ? (
-                <p className="m-0 py-2 text-center text-[10.5px] text-ink-subtle">没有更多会话了</p>
+                <p className="m-0 py-2 text-center text-[10.5px] text-ink-subtle">
+                  没有更多学习对话了
+                </p>
               ) : null}
             </>
           )}

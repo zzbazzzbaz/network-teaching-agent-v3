@@ -167,7 +167,8 @@ function MarkdownImage(props: ComponentProps) {
         onClick={() => options.onAction?.({ src, alt })}
         className="absolute top-2 right-2 z-10 flex items-center gap-1 rounded-full border border-line bg-surface/95 px-2 py-1 text-[11px] font-medium text-brand-strong shadow-sm backdrop-blur-sm transition-colors hover:border-brand-line hover:bg-brand-soft"
       >
-        <Sparkles className="size-3" aria-hidden="true" />问 AI
+        <Sparkles className="size-3" aria-hidden="true" />
+        追问
       </button>
     </span>
   );

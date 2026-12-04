@@ -55,6 +55,7 @@ export function ComposerCard({
         onKeyDown={handleKeyDown}
         autoSize={{ minRows: 1, maxRows: 8 }}
         aria-label="输入问题"
+        placeholder="说说你卡在哪里，或直接抛出一个问题…"
         className="resize-none px-4 pt-3.5 pb-1 text-[14px] leading-6 focus:outline-none"
       />
       <div className="flex items-center justify-between gap-1 px-2.5 pb-2">

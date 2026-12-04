@@ -118,7 +118,7 @@ export function LearnPage() {
   const sidebar = (
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex items-center justify-between px-2 pb-3">
-        <span className="eyebrow">CONTENTS</span>
+        <span className="eyebrow">目录</span>
         <Button type="text" size="small" className="lg:hidden" onClick={() => setDrawerOpen(false)}>
           关闭
         </Button>
@@ -175,7 +175,7 @@ export function LearnPage() {
               description="它可能已被删除，或链接已经失效。"
               action={
                 <Button type="primary" onClick={() => navigate('/learn')}>
-                  返回课程内容
+                  返回教材精读
                 </Button>
               }
             />
@@ -232,14 +232,14 @@ export function LearnPage() {
                     icon={<Sparkles className="size-3.5" />}
                     onClick={() => askWithPrompt(buildNodePrompt(detail))}
                   >
-                    问 AI 这一节
+                    就这一节追问
                   </Button>
                   {selectedText ? (
                     <Button
                       size="small"
                       onClick={() => askWithPrompt(buildNodePrompt(detail, selectedText))}
                     >
-                      问 AI 选中内容
+                      追问选中内容
                     </Button>
                   ) : null}
                 </div>

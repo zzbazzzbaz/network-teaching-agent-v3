@@ -9,7 +9,7 @@ describe('HTML 配图文档', () => {
     expect(document.startsWith('<!doctype html>')).toBe(true);
     expect(document).toContain('<div>应用层</div>');
     expect(document).toContain('font-size: 14px');
-    expect(document).toContain('--brand: #0e6b60');
+    expect(document).toContain('--brand: #155e54');
     expect(document).toContain('parent.postMessage');
   });
 
