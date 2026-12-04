@@ -1,0 +1,143 @@
+name: model-switch
+
+on:
+  push:
+    branches: [ops/model-switch]
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: OpenAI-compatible base URL
+        required: true
+        type: string
+        default: https://api.commandcode.ai/provider/v1
+      model:
+        description: Model id
+        required: true
+        type: string
+        default: deepseek/deepseek-v4.1-flash
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-switch
+  cancel-in-progress: false
+
+env:
+  DEPLOY_HOST: 106.54.224.201
+  DEPLOY_USER: ubuntu
+  DEPLOY_ROOT: /srv/network-teaching-agent-v3
+
+jobs:
+  switch:
+    name: 切换并验证对话模型
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          [ -n "$SSH_KEY" ] || { echo "missing DEPLOY_SSH_KEY"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload model config
+        env:
+          CHAT_API_KEY: ${{ secrets.CHAT_API_KEY }}
+          CHAT_BASE_URL: ${{ inputs.base_url || 'https://api.commandcode.ai/provider/v1' }}
+          CHAT_MODEL: ${{ inputs.model || 'deepseek/deepseek-v4.1-flash' }}
+        run: |
+          [ -n "$CHAT_API_KEY" ] || { echo "missing CHAT_API_KEY"; exit 1; }
+          umask 077
+          printf 'CHAT_API_KEY=%s\nCHAT_BASE_URL=%s\nCHAT_MODEL=%s\n' \
+            "$CHAT_API_KEY" "$CHAT_BASE_URL" "$CHAT_MODEL" > /tmp/model.env
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+            /tmp/model.env "$DEPLOY_USER@$DEPLOY_HOST:/tmp/model-switch.env"
+
+      - name: Apply and smoke test
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" 'bash -s' <<'REMOTE'
+          set -euo pipefail
+          cd /srv/network-teaching-agent-v3
+
+          test -s /tmp/model-switch.env
+          BACKUP=".env.bak.model-switch.$(date +%Y%m%d%H%M%S)"
+          cp .env "$BACKUP"
+          TAG=$(docker inspect network-teaching-agent-v3-api-1 --format '{{.Config.Image}}' | awk -F: '{print $NF}')
+          echo "current tag: $TAG"
+
+          python3 - <<'PY'
+          import pathlib
+
+          updates = {}
+          for line in pathlib.Path('/tmp/model-switch.env').read_text().splitlines():
+              if '=' in line:
+                  key, value = line.split('=', 1)
+                  updates[key] = value
+
+          path = pathlib.Path('.env')
+          lines = path.read_text().splitlines()
+          seen = set()
+          out = []
+          for line in lines:
+              if '=' in line:
+                  key = line.split('=', 1)[0]
+                  if key in updates:
+                      out.append(f'{key}={updates[key]}')
+                      seen.add(key)
+                      continue
+              out.append(line)
+          for key, value in updates.items():
+              if key not in seen:
+                  out.append(f'{key}={value}')
+          path.write_text('\n'.join(out) + '\n')
+          PY
+
+          rm -f /tmp/model-switch.env
+
+          restore() {
+            echo "restoring previous model config"
+            cp "$BACKUP" .env
+            TAG="$TAG" docker compose --env-file .env up -d --force-recreate api agent --wait </dev/null || true
+          }
+          trap restore ERR
+
+          TAG="$TAG" docker compose --env-file .env pull api agent </dev/null
+          TAG="$TAG" docker compose --env-file .env up -d --force-recreate api agent --wait </dev/null
+
+          cat > /tmp/model_smoke.py <<'PY'
+          import asyncio
+
+          from agentscope.message import UserMsg
+
+          from app.agent.runtime.models import build_chat_model
+          from app.shared.config import get_settings
+
+
+          async def main() -> None:
+              model = build_chat_model(get_settings())
+              chunks = await model([UserMsg("user", "Reply with one word: OK")])
+              text = []
+              async for chunk in chunks:
+                  for block in chunk.content:
+                      value = getattr(block, "text", "")
+                      if value:
+                          text.append(value)
+              print("MODEL_SMOKE:", "".join(text)[:80])
+
+
+          asyncio.run(main())
+          PY
+
+          timeout 90s docker exec -i network-teaching-agent-v3-agent-1 \
+            python - < /tmp/model_smoke.py
+
+          trap - ERR
+          grep -E '^CHAT_(BASE_URL|MODEL)=' .env
+          REMOTE
