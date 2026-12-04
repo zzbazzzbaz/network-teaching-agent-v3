@@ -1,6 +1,6 @@
 # 前端（web）
 
-计算机网络教学智能体的学生端单页应用。实现依据 `docs/chat/11.6/前端Spec.md`。
+有教无累 · 全学科苏格拉底式 AI 教学系统的学生端单页应用。实现依据 `docs/chat/11.6/前端Spec.md`。
 
 - React 19 + TypeScript
 - Vite 8
@@ -105,7 +105,7 @@ e2e/            Playwright 用例
 
 界面视觉分三层维护，页面里只使用映射后的语义类名：
 
-1. `src/styles/tokens.css`：原始 token。纸面 `#f3f5f3`、侧栏 `#edf2f0`、主色 `#0e6b60`、信号色 `#9a5900`、墨色 `#121a1c`。
+1. `src/styles/tokens.css`：原始 token。纸面 `#f6f2e8`、侧栏 `#efe9dc`、主色 `#155e54`、朱砂 `#b0472f`、墨色 `#1c1a16`。
 2. `src/styles/global.css`：Tailwind `@theme` 映射、Markdown 排版、Ant Design 细节修正、通用 utility（`data-text`、`eyebrow`）。
 3. `src/app/providers.tsx`：Ant Design 全局 token 与组件 token（字号、控件高度、圆角、表格密度、Segmented、Tag 等）。
 
