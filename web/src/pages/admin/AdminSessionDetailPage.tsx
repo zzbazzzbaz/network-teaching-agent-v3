@@ -46,7 +46,7 @@ export function AdminSessionDetailPage() {
     return (
       <PageShell>
         <ErrorState
-          title="会话加载失败"
+          title="学习对话加载失败"
           message={toErrorMessage(sessionQuery.error, '会话不存在或已被删除')}
           onRetry={() => void sessionQuery.refetch()}
         />
@@ -65,7 +65,7 @@ export function AdminSessionDetailPage() {
           onClick={() => navigate(`/admin/users/${userId}?tab=sessions`)}
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
-          返回学生会话
+          返回学习对话
         </button>
 
         <Card className="mb-5 border border-line" size="small">
@@ -80,7 +80,9 @@ export function AdminSessionDetailPage() {
         </Card>
 
         <section className="rounded-card border border-line bg-surface p-4 max-[767px]:p-3">
-          <h2 className="mt-0 mb-4 text-[15px] font-semibold leading-normal tracking-[-0.01em]">会话消息</h2>
+          <h2 className="mt-0 mb-4 text-[15px] font-semibold leading-normal tracking-[-0.01em]">
+            对话消息
+          </h2>
 
           {messagesQuery.isLoading ? (
             <Skeleton active paragraph={{ rows: 10 }} />
@@ -92,7 +94,7 @@ export function AdminSessionDetailPage() {
               compact
             />
           ) : (messagesQuery.data?.messages.length ?? 0) === 0 ? (
-            <EmptyState title="暂无消息" description="这个会话还没有可展示的消息。" />
+            <EmptyState title="暂无消息" description="这段学习对话还没有可展示的消息。" />
           ) : (
             <>
               {messagesQuery.data?.has_more ? (

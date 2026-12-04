@@ -78,6 +78,9 @@ export function KnowledgePicker({ value, onChange }: KnowledgePickerProps) {
           </label>
         ))}
       </div>
+      <p className="mt-1 mb-0 px-1.5 text-[10.5px] text-ink-subtle">
+        单次对话最多绑定 3 个，由智能体按需检索。
+      </p>
     </div>
   );
 
@@ -123,7 +126,7 @@ export function KnowledgeBadge({ ids }: KnowledgeBadgeProps) {
   const summary = resolved ? names.join('、') : `${ids.length} 个知识库`;
 
   return (
-    <Tooltip title={`本会话启用：${summary}`}>
+    <Tooltip title={`本次对话已绑定：${summary}`}>
       <span className={`${CHIP_CLASS} cursor-default`}>
         <Database className="size-3.5" aria-hidden="true" />
         <span className="shrink-0">知识库</span>

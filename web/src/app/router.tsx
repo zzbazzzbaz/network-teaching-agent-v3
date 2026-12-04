@@ -12,6 +12,10 @@ import { ChatPage } from '@/pages/chat/ChatPage';
 import { LoginPage } from '@/pages/login/LoginPage';
 import { NotFoundPage } from '@/pages/not-found/NotFoundPage';
 
+const AboutPage = lazy(() =>
+  import('@/pages/about').then((module) => ({ default: module.AboutPage })),
+);
+
 const MemoryPage = lazy(() =>
   import('@/pages/memory/MemoryPage').then((module) => ({ default: module.MemoryPage })),
 );
@@ -86,6 +90,10 @@ export const router = createBrowserRouter([
   {
     path: '/login',
     element: <LoginPage />,
+  },
+  {
+    path: '/about',
+    element: <AboutPage />,
   },
   {
     path: '/change-password',

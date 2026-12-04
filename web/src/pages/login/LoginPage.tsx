@@ -1,16 +1,23 @@
 import { App, Button, Form, Input } from 'antd';
+import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
-import { Navigate, useNavigate, useSearchParams } from 'react-router';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 
 import { ApiError } from '@/api/client';
-import { BrandLockup } from '@/components/common';
-import { HandshakeDiagram, LayerDiagram } from '@/components/common/NetworkMotifs';
+import { BrandLockup, SocraticDialogue } from '@/components/common';
 import { useAuthStore } from '@/stores/auth-store';
 
 interface LoginFormValues {
   username: string;
   password: string;
 }
+
+const PILLARS = [
+  { title: '真学', description: '先追问，再结论' },
+  { title: '乐学', description: '把抽象概念画出来' },
+  { title: '易教', description: '学情全程可见' },
+  { title: '广教', description: '零代码扩展学科' },
+];
 
 export function LoginPage() {
   const { message } = App.useApp();
@@ -46,57 +53,78 @@ export function LoginPage() {
 
   return (
     <div className="min-h-screen bg-surface">
-      <div className="grid min-h-screen lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+      <div className="grid min-h-screen lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)]">
         <aside className="relative hidden overflow-hidden bg-ink px-12 py-10 lg:flex xl:px-16">
-          <div className="network-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="paper-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute -top-28 -right-20 size-[360px] rounded-full bg-seal/10 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-36 -left-24 size-[420px] rounded-full bg-brand/20 blur-3xl"
+            aria-hidden="true"
+          />
 
           <div className="relative flex min-h-0 flex-1 flex-col">
             <BrandLockup tone="dark" size={34} />
 
-            <div className="my-auto w-full max-w-[540px] py-8">
-              <div className="login-handshake">
-                <div className="mb-3 flex items-center gap-2.5">
-                  <span className="h-px w-4 bg-white/20" aria-hidden="true" />
-                  <span className="font-code text-[10px] tracking-[0.12em] text-white/50">
-                    TCP 三次握手
-                  </span>
-                </div>
-                <HandshakeDiagram tone="dark" />
-                <div className="mt-7 border-t border-white/10" />
+            <div className="my-auto w-full max-w-[560px] py-8">
+              <div className="flex items-center gap-2.5">
+                <span className="h-px w-5 bg-seal/70" aria-hidden="true" />
+                <span className="font-code text-[10px] tracking-[0.16em] text-white/45">
+                  SOCRATIC · AI TEACHING
+                </span>
               </div>
 
-              <div className="pt-6">
-                <div className="mb-2 flex items-center gap-2.5">
-                  <span className="h-px w-4 bg-white/20" aria-hidden="true" />
-                  <span className="font-code text-[10px] tracking-[0.12em] text-white/50">
-                    一次请求的路径
-                  </span>
-                </div>
-                <LayerDiagram tone="dark" />
+              <h2 className="mt-5 mb-0 font-display text-[34px] leading-[1.28] font-semibold text-white xl:text-[38px]">
+                不直接给答案，
+                <br />
+                先陪你把问题想明白。
+              </h2>
+              <p className="mt-4 mb-0 max-w-[470px] text-[13.5px] leading-7 text-white/60">
+                苏格拉底式追问、教材溯源与随堂检测，让每一次“懂了”都有依据。
+              </p>
+
+              <div className="login-inquiry mt-9">
+                <SocraticDialogue tone="dark" />
               </div>
             </div>
 
-            <div className="flex items-end justify-between gap-6">
-              <p className="m-0 max-w-[300px] text-[13px] leading-6 text-white/55">
-                答疑、检索与练习，在一个对话里完成。
-              </p>
-              <span className="font-code text-[10px] tracking-[0.08em] text-white/25">
-                RFC 793 · RFC 791
+            <div className="grid grid-cols-2 gap-x-8 gap-y-4 border-t border-white/10 pt-5">
+              {PILLARS.map((pillar) => (
+                <div key={pillar.title} className="flex items-baseline gap-2.5">
+                  <span className="font-display text-[15px] font-semibold text-white/90">
+                    {pillar.title}
+                  </span>
+                  <span className="text-[11px] leading-5 text-white/40">{pillar.description}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 flex items-center justify-between gap-6">
+              <span className="font-code text-[9.5px] tracking-[0.12em] text-white/30">
+                有教无类 · 有教无累
+              </span>
+              <span className="font-code text-[9.5px] tracking-[0.12em] text-white/25">
+                EDUEASE
               </span>
             </div>
           </div>
         </aside>
 
-        <main className="flex min-h-screen flex-col justify-start px-6 pt-16 pb-10 lg:justify-center lg:px-12 lg:py-10 xl:px-16">
-          <div className="mx-auto w-full max-w-[352px]">
+        <main className="flex min-h-screen flex-col justify-start px-6 pt-14 pb-10 lg:justify-center lg:px-12 lg:py-10 xl:px-16">
+          <div className="mx-auto w-full max-w-[360px]">
             <BrandLockup className="mb-10 lg:hidden" size={32} />
 
             <p className="m-0 mb-3 font-code text-[10px] tracking-[0.14em] text-ink-subtle">
-              NETWORK CLASSROOM
+              EDUEASE · 有教无累
             </p>
-            <h1 className="m-0 text-[26px] leading-tight font-semibold tracking-[-0.015em] text-ink">
-              登录课程空间
+            <h1 className="m-0 text-[30px] leading-tight font-semibold tracking-[-0.012em] text-ink">
+              进入学习空间
             </h1>
+            <p className="mt-2 mb-0 text-[13px] leading-6 text-ink-muted">
+              继续你的追问，或开始一段新的学习。
+            </p>
 
             <Form<LoginFormValues>
               layout="vertical"
@@ -140,6 +168,19 @@ export function LoginPage() {
                 登录
               </Button>
             </Form>
+
+            <div className="mt-7 flex items-center justify-between gap-4 border-t border-line pt-4">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-1 text-[12px] text-ink-muted hover:text-brand"
+              >
+                关于有教无累
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
+              <span className="font-code text-[9.5px] tracking-[0.1em] text-ink-subtle">
+                有教无类 · 有教无累
+              </span>
+            </div>
           </div>
         </main>
       </div>

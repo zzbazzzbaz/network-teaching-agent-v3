@@ -19,7 +19,7 @@ function ThinkingBlock({ text, streaming }: { text: string; streaming: boolean }
       className="rounded-card border border-line bg-surface-sunken/60 px-3 py-2 text-[12.5px] leading-6 text-ink-muted"
       open={streaming}
     >
-      <summary className="cursor-pointer select-none text-[12px] text-ink-subtle">思考过程</summary>
+      <summary className="cursor-pointer select-none text-[12px] text-ink-subtle">推理过程</summary>
       <div className="mt-2 whitespace-pre-wrap leading-[1.75]">{text}</div>
     </details>
   );

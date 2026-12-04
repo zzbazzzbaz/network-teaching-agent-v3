@@ -1,16 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  App,
-  Button,
-  Drawer,
-  Input,
-  Modal,
-  Space,
-  Table,
-  Tag,
-  Typography,
-  Upload,
-} from 'antd';
+import { App, Button, Drawer, Input, Modal, Space, Table, Tag, Typography, Upload } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { Download, Pencil, Plus, Trash2, UploadCloud } from 'lucide-react';
 import { useState } from 'react';
@@ -139,11 +128,7 @@ export function KnowledgePanel({
     }
     setCreating(true);
     try {
-      await createKnowledgeBase(
-        scope,
-        { name, description: createDescription.trim() },
-        userId,
-      );
+      await createKnowledgeBase(scope, { name, description: createDescription.trim() }, userId);
       message.success('知识库已创建');
       setCreateOpen(false);
       refreshList();
@@ -264,13 +249,7 @@ export function KnowledgePanel({
       return;
     }
     try {
-      await downloadKnowledgeDocument(
-        scope,
-        selected.id,
-        document.id,
-        document.filename,
-        userId,
-      );
+      await downloadKnowledgeDocument(scope, selected.id, document.id, document.filename, userId);
     } catch (error) {
       message.error(toErrorMessage(error, '下载失败'));
     }
@@ -442,7 +421,7 @@ export function KnowledgePanel({
       ) : items.length === 0 ? (
         <EmptyState
           title="还没有知识库"
-          description={canCreate ? '新建一个知识库，上传资料后即可在对话中检索。' : '暂无内容'}
+          description={canCreate ? '上传资料并完成索引后，即可在对话中按需检索。' : '暂无内容'}
         />
       ) : (
         <div className="overflow-hidden rounded-card border border-line bg-surface">
@@ -562,7 +541,9 @@ export function KnowledgePanel({
             ) : (documentsQuery.data?.items.length ?? 0) === 0 ? (
               <EmptyState
                 title="还没有文档"
-                description={canUpload ? '支持 PDF、Word、PPT、Markdown、TXT、HTML。' : '暂无文档'}
+                description={
+                  canUpload ? '支持 PDF、Word、PPT、Markdown、TXT、HTML 六类文档。' : '暂无文档'
+                }
               />
             ) : (
               <Table

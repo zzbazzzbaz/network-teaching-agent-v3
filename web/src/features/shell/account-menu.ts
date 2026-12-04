@@ -8,6 +8,7 @@ import {
   ListChecks,
   LogOut,
   Settings2,
+  Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import { createElement } from 'react';
@@ -26,22 +27,30 @@ export interface AccountMenuEntry {
 
 const COURSE_ENTRY: AccountMenuEntry = {
   key: 'learn',
-  label: '课程内容',
+  label: '教材精读',
   icon: Library,
   path: '/learn',
   external: true,
 };
 
 const ACCOUNT_ENTRIES: AccountMenuEntry[] = [
-  { key: 'memory', label: '记忆', icon: BookOpen, path: '/memory' },
+  { key: 'memory', label: '学习记忆', icon: BookOpen, path: '/memory' },
   { key: 'knowledge', label: '知识库', icon: Database, path: '/knowledge' },
-  { key: 'questions', label: '答题记录', icon: ListChecks, path: '/questions' },
-  { key: 'stats', label: '统计', icon: LineChart, path: '/stats' },
+  { key: 'questions', label: '随堂答题', icon: ListChecks, path: '/questions' },
+  { key: 'stats', label: '学习统计', icon: LineChart, path: '/stats' },
 ];
+
+const ABOUT_ENTRY: AccountMenuEntry = {
+  key: 'about',
+  label: '关于有教无累',
+  icon: Sparkles,
+  path: '/about',
+  external: true,
+};
 
 const ADMIN_ENTRY: AccountMenuEntry = {
   key: 'admin',
-  label: '后台管理',
+  label: '教学管理',
   icon: Settings2,
   path: '/admin',
   external: true,
@@ -69,6 +78,7 @@ export function useAccountMenu(onNavigate?: () => void) {
   const sections: AccountMenuEntry[][] = [
     [COURSE_ENTRY],
     ACCOUNT_ENTRIES,
+    [ABOUT_ENTRY],
     user?.role === 'admin' ? [ADMIN_ENTRY, ...SETTINGS_ENTRIES] : SETTINGS_ENTRIES,
   ];
 

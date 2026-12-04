@@ -727,7 +727,7 @@ export function AdminMaterialsPage() {
             <span className="text-[11.5px] text-ink-muted">名称</span>
             <Input
               value={title}
-              placeholder="例如 计算机网络（第8版）"
+              placeholder="例如 计算机网络（第8版）/ 高等数学"
               onChange={(event) => setTitle(event.target.value)}
             />
           </label>
@@ -738,7 +738,7 @@ export function AdminMaterialsPage() {
               disabled={collectionMode === 'edit'}
               options={[
                 { value: 'textbook', label: '课程学习' },
-                { value: 'question_bank', label: '考研备考' },
+                { value: 'question_bank', label: '升学备考' },
               ]}
               onChange={(value) => setKind(value)}
             />

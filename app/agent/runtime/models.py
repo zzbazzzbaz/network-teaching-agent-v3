@@ -1,6 +1,6 @@
-from agentscope.credential import DashScopeCredential, DeepSeekCredential
+from agentscope.credential import DashScopeCredential, OpenAICredential
 from agentscope.embedding import DashScopeEmbeddingModel, EmbeddingModelBase
-from agentscope.model import DeepSeekChatModel
+from agentscope.model import OpenAIChatModel
 
 from app.agent.runtime.observability import (
     MeteredChatModel,
@@ -15,10 +15,10 @@ from app.shared.constants import (
 )
 
 
-def build_chat_credential(settings: Settings) -> DeepSeekCredential:
-    return DeepSeekCredential(
+def build_chat_credential(settings: Settings) -> OpenAICredential:
+    return OpenAICredential(
         id=CHAT_CREDENTIAL_ID,
-        name="DeepSeek",
+        name="CommandCode",
         api_key=settings.chat.api_key,
         base_url=settings.chat.base_url,
     )
@@ -37,7 +37,7 @@ def build_chat_model(
     settings: Settings,
     *,
     user_id: str | None = None,
-) -> DeepSeekChatModel:
+) -> OpenAIChatModel:
     return MeteredChatModel(
         credential=build_chat_credential(settings),
         model=settings.chat.model,

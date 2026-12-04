@@ -33,7 +33,7 @@ export function QuestionDetailPage() {
     return (
       <PageShell>
         <ErrorState
-          title="答题记录加载失败"
+          title="随堂答题加载失败"
           message={toErrorMessage(questionQuery.error, '记录可能已被删除')}
           onRetry={() => void questionQuery.refetch()}
         />
@@ -64,7 +64,7 @@ export function QuestionDetailPage() {
             onClick={() => navigate('/questions')}
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
-            返回答题记录
+            返回随堂答题
           </button>
         </div>
 
@@ -86,15 +86,12 @@ export function QuestionDetailPage() {
                 className="inline-flex items-center gap-1.5 text-[11.5px] text-ink-subtle hover:text-brand"
               >
                 <MessageSquare className="size-3.5" aria-hidden="true" />
-                查看会话
+                查看对话
               </Link>
             </div>
           </div>
 
-          <Markdown
-            content={question.stem}
-            className="text-[15px] leading-[1.85]"
-          />
+          <Markdown content={question.stem} className="text-[15px] leading-[1.85]" />
 
           {isSingleChoice && options.length > 0 ? (
             <ol className="m-0 mt-5 flex list-none flex-col gap-2 p-0">

@@ -98,7 +98,7 @@ export function MemoryPage() {
       render: (_value, record) => <span className="data-text">{formatDate(record.date)}</span>,
     },
     {
-      title: '会话',
+      title: '学习对话',
       dataIndex: 'session_title',
       width: 160,
       ellipsis: true,
@@ -120,6 +120,9 @@ export function MemoryPage() {
 
   return (
     <PageShell>
+      <p className="mb-4 max-w-[680px] text-[13px] leading-6 text-ink-muted">
+        跨会话沉淀你的薄弱点、已掌握知识点与讲解偏好，下一次不用从头解释。
+      </p>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 max-[767px]:flex-col max-[767px]:items-stretch">
         <Segmented
           value={kind}
@@ -140,7 +143,7 @@ export function MemoryPage() {
           ) : null}
           <Select
             allowClear
-            placeholder="全部会话"
+            placeholder="全部学习对话"
             style={{ minWidth: 200 }}
             value={sessionId || undefined}
             onChange={(value) => updateParam('session', value ?? null)}
@@ -165,15 +168,15 @@ export function MemoryPage() {
         <Skeleton active paragraph={{ rows: 6 }} />
       ) : listQuery.isError ? (
         <ErrorState
-          title="记忆加载失败"
-          message={toErrorMessage(listQuery.error, '记忆服务暂不可用')}
+          title="学习记忆加载失败"
+          message={toErrorMessage(listQuery.error, '学习记忆服务暂不可用')}
           onRetry={() => void listQuery.refetch()}
           compact
         />
       ) : !data || data.items.length === 0 ? (
         <EmptyState
-          title="还没有学习记忆"
-          description="和老师完成一次对话后，这里会记录你当天学过什么。"
+          title="还没有形成学习记忆"
+          description="完成一次对话后，系统会异步沉淀你的薄弱点、已掌握知识点与讲解偏好。"
         />
       ) : (
         <>

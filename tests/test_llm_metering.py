@@ -3,7 +3,7 @@ from typing import Any, cast
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-from agentscope.credential import DashScopeCredential, DeepSeekCredential
+from agentscope.credential import DashScopeCredential, OpenAICredential
 from agentscope.embedding import DashScopeEmbeddingModel, EmbeddingResponse, EmbeddingUsage
 from agentscope.message import TextBlock, UserMsg
 from agentscope.model import ChatResponse, ChatUsage
@@ -115,8 +115,11 @@ async def test_metered_chat_model_records_usage() -> None:
     provider = TracerProvider()
     provider.add_span_processor(SimpleSpanProcessor(exporter))
     model = MeteredChatModel(
-        credential=DeepSeekCredential(api_key="test"),
-        model="deepseek-flash",
+        credential=OpenAICredential(
+            api_key="test",
+            base_url="https://api.commandcode.ai/provider/v1",
+        ),
+        model="deepseek/deepseek-v4.1-flash",
         stream=False,
         category=UsageCategory.REME_CHAT,
         user_id="student-1",
@@ -140,9 +143,9 @@ async def test_metered_chat_model_records_usage() -> None:
     assert isinstance(response, ChatResponse)
     span = exporter.get_finished_spans()[0]
     assert span.attributes is not None
-    assert span.name == "reme chat deepseek-flash"
+    assert span.name == "reme chat deepseek/deepseek-v4.1-flash"
     assert span.attributes["gen_ai.operation.name"] == "chat"
-    assert span.attributes["gen_ai.request.model"] == "deepseek-flash"
+    assert span.attributes["gen_ai.request.model"] == "deepseek/deepseek-v4.1-flash"
     assert span.attributes["gen_ai.usage.input_tokens"] == 800
     assert span.attributes["gen_ai.usage.output_tokens"] == 100
     assert span.attributes["gen_ai.usage.cache_read_input_tokens"] == 200
@@ -157,8 +160,11 @@ async def test_metered_chat_model_records_stream_usage() -> None:
     provider = TracerProvider()
     provider.add_span_processor(SimpleSpanProcessor(exporter))
     model = MeteredChatModel(
-        credential=DeepSeekCredential(api_key="test"),
-        model="deepseek-flash",
+        credential=OpenAICredential(
+            api_key="test",
+            base_url="https://api.commandcode.ai/provider/v1",
+        ),
+        model="deepseek/deepseek-v4.1-flash",
         stream=True,
         category=UsageCategory.REME_CHAT,
         tracer=provider.get_tracer("test"),

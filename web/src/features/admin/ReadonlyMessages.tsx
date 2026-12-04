@@ -26,7 +26,7 @@ function ReadonlyQuizCard({
     <section className="overflow-hidden rounded-card border border-line bg-surface">
       <header className="flex items-center gap-2 border-b border-line px-4 py-2">
         <span className="size-1.5 shrink-0 rounded-full bg-ink-subtle/60" aria-hidden="true" />
-        <span className="text-[11.5px] font-medium text-ink-muted">检查题</span>
+        <span className="text-[11.5px] font-medium text-ink-muted">随堂检测</span>
         <span className="text-[10.5px] text-ink-subtle">{isChoice ? '单选题' : '简答题'}</span>
       </header>
       <div className="px-4 py-3.5">
@@ -102,9 +102,7 @@ function ReadonlyAssistantMessage({ message }: { message: Msg }) {
             );
           }
           if (segment.kind === 'tools') {
-            return (
-              <ToolChain key={segment.key} calls={segment.calls} results={segment.results} />
-            );
+            return <ToolChain key={segment.key} calls={segment.calls} results={segment.results} />;
           }
           if (segment.kind === 'quiz') {
             return (

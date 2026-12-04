@@ -246,7 +246,7 @@ test('登录后发送消息并收到流式回答，刷新后仍然可见', async
   await expect(page.getByText(REPLY_TEXT)).toBeVisible();
 });
 
-test('课程学习模式不显示教材目录和 STARTERS', async ({ page }) => {
+test('课程学习模式展示苏格拉底四步与示例问题', async ({ page }) => {
   await mockApi(page);
   await page.goto('/login');
 
@@ -254,19 +254,19 @@ test('课程学习模式不显示教材目录和 STARTERS', async ({ page }) => 
   await page.getByPlaceholder('输入密码…').fill('password123');
   await page.getByRole('button', { name: /登\s*录/ }).click();
 
-  await expect(page.getByRole('heading', { name: '直接开始学习' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '先别急着要答案' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: '输入问题' })).toBeVisible();
   await expect(page.getByText('第1章 概述', { exact: true })).toHaveCount(0);
   await expect(page.getByText('用一句话解释 TCP 三次握手')).toHaveCount(0);
-  await expect(page.getByText('直接提问')).toBeVisible();
-  await expect(page.getByText('按节阅读')).toBeVisible();
-  await expect(page.getByText('随堂检查')).toBeVisible();
-  const learnLink = page.getByRole('link', { name: /课程内容/ });
+  await expect(page.getByText('提出问题')).toBeVisible();
+  await expect(page.getByText('教材精读').first()).toBeVisible();
+  await expect(page.getByText('随堂检测')).toBeVisible();
+  const learnLink = page.getByRole('link', { name: /教材精读/ });
   await expect(learnLink).toHaveAttribute('href', '/learn');
   await expect(learnLink).toHaveAttribute('target', '_blank');
 
-  await page.getByText('考研备考', { exact: true }).click();
-  await expect(page.getByRole('heading', { name: '上传一道题开始讲评' })).toBeVisible();
+  await page.getByText('升学备考', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: '上传一道题，先说说你的思路' })).toBeVisible();
 });
 
 test('通过链接参数预选模式和预填充提示词', async ({ page }) => {
@@ -278,15 +278,15 @@ test('通过链接参数预选模式和预填充提示词', async ({ page }) => 
   await page.getByRole('button', { name: /登\s*录/ }).click();
 
   await page.goto('/chat?mode=exam&prompt=请讲解 TCP 拥塞控制');
-  await expect(page.getByRole('heading', { name: '上传一道题开始讲评' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '上传一道题，先说说你的思路' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: '输入问题' })).toHaveValue('请讲解 TCP 拥塞控制');
 
   await page.goto('/chat?mode=course&prompt=课程问题');
-  await expect(page.getByRole('heading', { name: '直接开始学习' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '先别急着要答案' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: '输入问题' })).toHaveValue('课程问题');
 });
 
-test('阅读页展示正文，点击问 AI 预填当前小节', async ({ page }) => {
+test('阅读页展示正文，点击追问预填当前小节', async ({ page }) => {
   await mockApi(page);
   await page.goto('/login');
 
@@ -300,7 +300,7 @@ test('阅读页展示正文，点击问 AI 预填当前小节', async ({ page })
   ).toBeVisible();
   await expect(page.getByText('正文内容。')).toBeVisible();
 
-  await page.getByRole('button', { name: '问 AI 这一节' }).click();
+  await page.getByRole('button', { name: '就这一节追问' }).click();
   await expect(page).toHaveURL(/\/chat\?mode=course&prompt=/);
   await expect(page.getByRole('textbox', { name: '输入问题' })).toHaveValue(
     /资料路径：\/computer-networks-8e\/01-概述\/1\.1-计算机网络在信息时代中的作用\.md/,

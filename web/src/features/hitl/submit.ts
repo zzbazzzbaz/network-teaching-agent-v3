@@ -15,7 +15,7 @@ export async function submitQuizAnswer(params: {
 }): Promise<void> {
   const runtime = useChatStore.getState().runtime;
   if (!runtime) {
-    throw new Error('会话尚未就绪');
+    throw new Error('对话尚未就绪');
   }
   const question = parseQuizPayload(params.rawInput);
   if (!question) {
@@ -61,7 +61,7 @@ export async function submitConfirmResult(params: {
 }): Promise<void> {
   const runtime = useChatStore.getState().runtime;
   if (!runtime) {
-    throw new Error('会话尚未就绪');
+    throw new Error('对话尚未就绪');
   }
   const store = useChatStore.getState();
   const key = params.toolCalls[0]?.id ?? params.replyId;

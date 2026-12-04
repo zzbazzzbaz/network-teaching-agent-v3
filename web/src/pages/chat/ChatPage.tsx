@@ -1,12 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { Button, Segmented } from 'antd';
 import {
-  ClipboardPaste,
   BookOpen,
+  Brain,
   ExternalLink,
   ImagePlus,
   ListChecks,
   MessageCircle,
+  PenLine,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -33,7 +34,7 @@ type StudyMode = Extract<AgentKind, 'teach_agent' | 'exam_agent'>;
 
 const STUDY_MODES = [
   { label: '课程学习', value: 'teach_agent' },
-  { label: '考研备考', value: 'exam_agent' },
+  { label: '升学备考', value: 'exam_agent' },
 ] satisfies { label: string; value: StudyMode }[];
 
 const MAX_PROMPT_LENGTH = 20000;
@@ -193,8 +194,8 @@ export function ChatPage() {
     return (
       <StatePage
         code="404 · SESSION"
-        title="会话不存在"
-        description="它可能已被删除，或不属于当前账号。"
+        title="学习对话不存在"
+        description="它可能已被删除，或不属于当前账号。回到对话重新开始即可。"
         action={
           <Button type="primary" onClick={() => navigate('/chat')}>
             返回对话
@@ -233,7 +234,12 @@ export function ChatPage() {
             {sessionId && chat.loading ? (
               <PageLoading text="正在加载对话" />
             ) : chat.messages.length === 0 ? (
-              <EmptyChat mode={startMode} locked={Boolean(sessionId)} onModeChange={setMode} />
+              <EmptyChat
+                mode={startMode}
+                locked={Boolean(sessionId)}
+                onModeChange={setMode}
+                onPickPrompt={setDraft}
+              />
             ) : (
               <MessageList
                 messages={chat.messages}
@@ -277,18 +283,23 @@ export function ChatPage() {
 const COURSE_STEPS = [
   {
     icon: MessageCircle,
-    title: '直接提问',
-    description: '把概念、公式或卡住的地方直接发到输入框。',
+    title: '提出问题',
+    description: '把卡住的地方直接说出来，不必先组织成标准答案。',
   },
   {
     icon: BookOpen,
-    title: '按节阅读',
-    description: '从「课程内容」打开教材目录，带着当前小节进入对话。',
+    title: '教材精读',
+    description: '从结构化教材目录进入，带着原文与问题一起追问。',
   },
   {
     icon: ListChecks,
-    title: '随堂检查',
-    description: '讲完一个知识点后，让老师出一道题确认理解。',
+    title: '随堂检测',
+    description: '讲完一个知识点，用一道题检验是否真的理解。',
+  },
+  {
+    icon: Brain,
+    title: '沉淀记忆',
+    description: '薄弱点与讲解偏好写进学习记忆，下次不用重讲。',
   },
 ];
 
@@ -299,20 +310,37 @@ const EXAM_STEPS = [
     description: '拍照或截图，从输入框左下角添加。',
   },
   {
-    icon: ClipboardPaste,
-    title: '粘贴题干',
-    description: '也可以直接把题目文字粘贴进来。',
+    icon: PenLine,
+    title: '先写思路',
+    description: '先说说你打算怎么做，再一起看哪里卡住。',
   },
   {
     icon: MessageCircle,
     title: '开始讲评',
-    description: '先做题，再围绕错因继续追问。',
+    description: '围绕你的思路追问，而不是直接给标准答案。',
   },
+  {
+    icon: Brain,
+    title: '复盘错因',
+    description: '把错因与考点沉淀下来，下一题不再重复。',
+  },
+];
+
+const COURSE_PROMPTS = [
+  '三次握手为什么不能改成两次？',
+  'OSI 七层模型怎么记才不混？',
+  '我背下了结论，但不会用，怎么办？',
+];
+
+const EXAM_PROMPTS = [
+  '这道题我选了 B，但不知道为什么错。',
+  '这道真题应该从哪里入手？',
+  '帮我把这个考点串成一条线。',
 ];
 
 function StepCards({ steps }: { steps: typeof COURSE_STEPS | typeof EXAM_STEPS }) {
   return (
-    <div className="mt-6 grid gap-2.5 sm:grid-cols-3">
+    <div className="mt-5 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
       {steps.map((step, index) => {
         const Icon = step.icon;
         return (
@@ -338,47 +366,73 @@ function EmptyChat({
   mode,
   locked,
   onModeChange,
+  onPickPrompt,
 }: {
   mode: StudyMode;
   locked: boolean;
   onModeChange: (mode: StudyMode) => void;
+  onPickPrompt: (prompt: string) => void;
 }) {
   const courseMode = mode === 'teach_agent';
+  const prompts = courseMode ? COURSE_PROMPTS : EXAM_PROMPTS;
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto px-4 py-8 lg:px-8 lg:py-10">
       <div className="mx-auto w-full max-w-[980px]">
-        <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
-          <div className="min-w-0">
-            <p className="m-0 eyebrow">{courseMode ? 'COURSE MAP' : 'EXAM PRACTICE'}</p>
-            <h2 className="mt-1.5 mb-0 text-[21px] leading-tight font-semibold tracking-[-0.012em] text-ink">
-              {courseMode ? '直接开始学习' : '上传一道题开始讲评'}
-            </h2>
-          </div>
-          <div className="mt-1 flex shrink-0 flex-wrap items-center gap-2">
-            {locked ? (
-              <span className="rounded-chip bg-surface-sunken px-2.5 py-1 text-[12px] font-medium text-ink-muted">
-                {courseMode ? '课程学习' : '考研备考'}
-              </span>
-            ) : (
-              <Segmented
-                value={mode}
-                onChange={(value) => onModeChange(value as StudyMode)}
-                options={STUDY_MODES}
-              />
-            )}
-            <Button
-              href="/learn"
-              target="_blank"
-              rel="noopener noreferrer"
-              icon={<ExternalLink className="size-3.5" aria-hidden="true" />}
-            >
-              课程内容
-            </Button>
+        <header className="border-b border-line pb-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="min-w-0 max-w-[640px]">
+              <p className="m-0 eyebrow">{courseMode ? 'SOCRATIC LEARNING' : 'EXAM PRACTICE'}</p>
+              <h2 className="mt-2 mb-0 font-display text-[30px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink max-[767px]:text-[25px]">
+                {courseMode ? '先别急着要答案' : '上传一道题，先说说你的思路'}
+              </h2>
+              <p className="mt-2 mb-0 text-[13px] leading-6 text-ink-muted">
+                {courseMode
+                  ? '我会先追问，再和你一起把结论推出来。'
+                  : '我会围绕你的思路追问，而不是直接给标准答案。'}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              {locked ? (
+                <span className="rounded-chip bg-surface-sunken px-2.5 py-1 text-[12px] font-medium text-ink-muted">
+                  {courseMode ? '课程学习' : '升学备考'}
+                </span>
+              ) : (
+                <Segmented
+                  value={mode}
+                  onChange={(value) => onModeChange(value as StudyMode)}
+                  options={STUDY_MODES}
+                />
+              )}
+              <Button
+                href="/learn"
+                target="_blank"
+                rel="noopener noreferrer"
+                icon={<ExternalLink className="size-3.5" aria-hidden="true" />}
+              >
+                教材精读
+              </Button>
+            </div>
           </div>
         </header>
 
         <StepCards steps={courseMode ? COURSE_STEPS : EXAM_STEPS} />
+
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+          <span className="font-code text-[9.5px] tracking-[0.1em] text-ink-subtle">
+            TRY ASKING
+          </span>
+          {prompts.map((prompt) => (
+            <button
+              key={prompt}
+              type="button"
+              onClick={() => onPickPrompt(prompt)}
+              className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11.5px] text-ink-muted transition-colors hover:border-brand-line hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              {prompt}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

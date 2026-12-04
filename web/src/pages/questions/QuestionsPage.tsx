@@ -1,14 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import {
-  DatePicker,
-  Input,
-  List,
-  Pagination,
-  Select,
-  Skeleton,
-  Table,
-  Typography,
-} from 'antd';
+import { DatePicker, Input, List, Pagination, Select, Skeleton, Table, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
@@ -142,9 +133,12 @@ export function QuestionsPage() {
 
   return (
     <PageShell>
+      <p className="mb-4 max-w-[680px] text-[13px] leading-6 text-ink-muted">
+        每一次随堂作答都会写入记录，并成为下一轮讲解的依据。
+      </p>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 max-[767px]:flex-col max-[767px]:items-stretch">
         <div className="flex items-baseline gap-2">
-          <span className="eyebrow">RECORDS</span>
+          <span className="eyebrow">PRACTICE RECORDS</span>
           <span className="font-code text-[12px] text-ink-muted">{data?.total ?? 0}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2 max-[767px]:flex-col max-[767px]:items-stretch">
@@ -180,15 +174,15 @@ export function QuestionsPage() {
         <Skeleton active paragraph={{ rows: 6 }} />
       ) : listQuery.isError ? (
         <ErrorState
-          title="答题记录加载失败"
+          title="随堂答题加载失败"
           message={toErrorMessage(listQuery.error, '请稍后重试')}
           onRetry={() => void listQuery.refetch()}
           compact
         />
       ) : !data || data.items.length === 0 ? (
         <EmptyState
-          title="还没有答题记录"
-          description="完成一次检查题后，题目和你的答案会记录在这里。"
+          title="还没有随堂答题"
+          description="完成一次随堂检测后，题目、你的答案与参考答案会记录在这里。"
         />
       ) : isMobile ? (
         <List

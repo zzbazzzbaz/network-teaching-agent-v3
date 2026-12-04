@@ -1,36 +1,40 @@
 :root {
   color-scheme: light;
 
-  --paper: #f3f5f3;
+  --paper: #f6f2e8;
   --canvas: var(--paper);
-  --sidebar: #edf2f0;
-  --surface: #ffffff;
-  --surface-sunken: #edf2f0;
+  --sidebar: #efe9dc;
+  --surface: #fffcf5;
+  --surface-sunken: #f1ece1;
 
-  --ink-900: #121a1c;
-  --ink-soft: #2e4044;
-  --ink-600: #46575a;
-  --ink-400: #5c6e70;
+  --ink-900: #1c1a16;
+  --ink-soft: #3a352c;
+  --ink-600: #5c5548;
+  --ink-400: #7a7264;
 
-  --line: #dce4e2;
-  --line-strong: #c4d0cd;
+  --line: #ded6c6;
+  --line-strong: #c9bfa9;
 
-  --brand-600: #0e6b60;
-  --brand-500: #0a4f47;
-  --brand-50: #e7f1ee;
-  --brand-line: #b9d8d1;
+  --brand-600: #155e54;
+  --brand-500: #0f4a42;
+  --brand-50: #e6f0eb;
+  --brand-line: #bfd6cc;
 
-  --success: #1e7a52;
-  --success-50: #e9f3ee;
-  --success-line: #bbdcc9;
+  --seal-600: #b0472f;
+  --seal-50: #f7e9e3;
+  --seal-line: #e6c4b8;
 
-  --warning: #9a5900;
+  --success: #2f6b4f;
+  --success-50: #e9f2ea;
+  --success-line: #bfd8c7;
+
+  --warning: #9a6a1e;
   --warning-50: #fbf1dc;
   --warning-line: #e6cd9b;
 
-  --danger: #b42318;
-  --danger-50: #fdeceb;
-  --danger-line: #f2c3bf;
+  --danger: #a93a2c;
+  --danger-50: #fbeae6;
+  --danger-line: #efc3b9;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -40,6 +44,7 @@
   --font-sans:
     'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei',
     ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', STSong, 'SimSun', serif;
   --font-mono:
     'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, 'Cascadia Mono', 'PingFang SC',
     monospace;

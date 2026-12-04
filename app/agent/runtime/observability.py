@@ -11,7 +11,7 @@ from agentscope.middleware import MiddlewareBase
 from agentscope.model import (
     ChatResponse,
     ChatUsage,
-    DeepSeekChatModel,
+    OpenAIChatModel,
     StructuredResponse,
 )
 from agentscope.tool import ToolChoice
@@ -104,7 +104,7 @@ def _end_with_error(span: trace.Span, exc: BaseException) -> None:
     span.end()
 
 
-class MeteredChatModel(DeepSeekChatModel):
+class MeteredChatModel(OpenAIChatModel):
     def __init__(
         self,
         *,
@@ -126,7 +126,7 @@ class MeteredChatModel(DeepSeekChatModel):
                 category=self._category,
                 operation="chat",
                 model=self.model,
-                provider="deepseek",
+                provider="commandcode",
                 user_id=self._user_id,
             ),
         )

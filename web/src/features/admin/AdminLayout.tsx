@@ -5,10 +5,10 @@ import { Outlet, useLocation, useNavigate } from 'react-router';
 import { BrandLockup } from '@/components/common';
 
 const NAV_ITEMS = [
-  { label: '概览', value: '/admin' },
-  { label: '学生管理', value: '/admin/users' },
+  { label: '学情概览', value: '/admin' },
+  { label: '学情管理', value: '/admin/users' },
   { label: '公共知识库', value: '/admin/knowledge' },
-  { label: '教材内容', value: '/admin/materials' },
+  { label: '教学资源', value: '/admin/materials' },
 ];
 
 function activeNav(pathname: string): string {
@@ -34,7 +34,7 @@ export function AdminLayout() {
         <div className="mx-auto flex h-[60px] w-full max-w-content items-center gap-3 px-6 max-[767px]:px-3">
           <BrandLockup size={28} subtitle={false} />
           <span className="h-4 w-px bg-line" aria-hidden="true" />
-          <span className="text-[13px] font-medium text-ink-muted">管理后台</span>
+          <span className="text-[13px] font-medium text-ink-muted">教学管理</span>
           <Button
             className="ml-auto text-ink-muted"
             type="text"
@@ -42,7 +42,7 @@ export function AdminLayout() {
             icon={<ArrowLeft className="size-3.5" />}
             onClick={() => navigate('/chat')}
           >
-            返回工作台
+            返回对话
           </Button>
         </div>
         <div className="mx-auto w-full max-w-content px-6 pb-3 max-[767px]:px-3">
