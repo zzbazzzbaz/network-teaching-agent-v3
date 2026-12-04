@@ -1,8 +1,6 @@
 name: model-switch
 
 on:
-  push:
-    branches: [ops/model-switch]
   workflow_dispatch:
     inputs:
       base_url:
